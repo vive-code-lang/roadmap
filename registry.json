@@ -1,0 +1,556 @@
+{
+  "schema": 1,
+  "library_source": "https://github.com/vive-code-lang/bay.vive/blob/main/libraries.json",
+  "projects": {
+    "vive": {
+      "state": "active",
+      "view": "public",
+      "subject": "Language and compiler",
+      "next": "Qualify the compatible release, then run independent authoring and application acceptance tracks.",
+      "reference": "https://github.com/vive-code-lang/vive/blob/main/docs/surface-core-plan.md"
+    },
+    "sqlite": {
+      "state": "prototype",
+      "view": "public",
+      "subject": "Checked SQLite statements",
+      "next": "Run the existing lifecycle and refusal examples before consuming the connection protocol in storage work.",
+      "reference": "https://github.com/vive-code-lang/sqlite/blob/main/README.md"
+    },
+    "vivempeg": {
+      "state": "prototype",
+      "view": "public",
+      "subject": "Media conversion and playback",
+      "next": "Keep input and output fixtures pinned while testing compiler upgrades independently of the database.",
+      "reference": "https://github.com/vive-code-lang/vivempeg/blob/main/README.md"
+    },
+    "defradb": {
+      "state": "prototype",
+      "view": "public",
+      "subject": "DefraDB in Vive",
+      "next": "Preserve today’s local service. Introduce library-backed behavior one gate at a time after the required packages qualify.",
+      "reference": "https://github.com/vive-code-lang/defradb/blob/main/ports/defradb/README.md"
+    },
+    "vivescript": {
+      "state": "independent",
+      "view": "member",
+      "subject": "Interpreted scripting language",
+      "next": "Follow its independent design review and acceptance sequence. No dependency on Bay or DefraDB.",
+      "reference": "https://github.com/vive-code-lang/vivescript/blob/main/PLAN.md"
+    },
+    "skills": {
+      "state": "independent",
+      "view": "member",
+      "subject": "Agent skills",
+      "next": "Maintain examples against the version of the language they teach; no dependency on the application ports.",
+      "reference": "https://github.com/vive-code-lang/skills"
+    },
+    "bay.vive": {
+      "state": "planned",
+      "view": "public",
+      "subject": "Native workspace manager",
+      "next": "Read-only registry and status fixtures first. Gate writable work on isolation and recovery.",
+      "reference": "https://github.com/vive-code-lang/bay.vive/blob/main/PLAN.md"
+    },
+    "roadmap": {
+      "state": "active",
+      "view": "public",
+      "subject": "Cross-project planning",
+      "next": "Update status and evidence, validate dependency changes and hand off the next unblocked slice.",
+      "reference": "https://github.com/vive-code-lang/roadmap/blob/main/HANDOFF.md"
+    },
+    ".github": {
+      "state": "active",
+      "view": "public",
+      "subject": "Organization profile",
+      "next": "Keep public destinations and artwork reachable without signing in.",
+      "reference": "https://github.com/vive-code-lang/.github/blob/main/profile/README.md"
+    }
+  },
+  "libraries": {
+    "io.vive": {
+      "state": "planned",
+      "requires": [],
+      "subject": "Readiness and bounded I/O",
+      "next": "Service a local control socket and a guest stream without busy polling.",
+      "reference": "https://github.com/vive-code-lang/io.vive/blob/main/PLAN.md"
+    },
+    "async.vive": {
+      "state": "planned",
+      "requires": [
+        "io.vive",
+        "sync.vive"
+      ],
+      "subject": "Cancellable task runtime",
+      "next": "Cancel a pending open while allowing a committed save to finish.",
+      "reference": "https://github.com/vive-code-lang/async.vive/blob/main/PLAN.md"
+    },
+    "sync.vive": {
+      "state": "planned",
+      "requires": [],
+      "subject": "Concurrency primitives",
+      "next": "Bound the queue between hashing workers and the snapshot writer.",
+      "reference": "https://github.com/vive-code-lang/sync.vive/blob/main/PLAN.md"
+    },
+    "fs.vive": {
+      "state": "planned",
+      "requires": [
+        "io.vive"
+      ],
+      "subject": "Filesystem operations",
+      "next": "Commit a lock revision without depending on the caller’s working directory.",
+      "reference": "https://github.com/vive-code-lang/fs.vive/blob/main/PLAN.md"
+    },
+    "serde.vive": {
+      "state": "planned",
+      "requires": [],
+      "subject": "Typed serialization",
+      "next": "Keep JSON inspection and binary controller messages consistent.",
+      "reference": "https://github.com/vive-code-lang/serde.vive/blob/main/PLAN.md"
+    },
+    "toml.vive": {
+      "state": "planned",
+      "requires": [
+        "serde.vive"
+      ],
+      "subject": "Lossless TOML editing",
+      "next": "Update a workspace preference without reformatting someone’s config.",
+      "reference": "https://github.com/vive-code-lang/toml.vive/blob/main/PLAN.md"
+    },
+    "crypto.vive": {
+      "state": "planned",
+      "requires": [],
+      "subject": "Cryptographic interfaces",
+      "next": "Sign a release or seal an archive through a reviewed backend.",
+      "reference": "https://github.com/vive-code-lang/crypto.vive/blob/main/PLAN.md"
+    },
+    "hash.vive": {
+      "state": "planned",
+      "requires": [],
+      "subject": "Content fingerprints",
+      "next": "Verify content during restore and keep algorithm identifiers explicit.",
+      "reference": "https://github.com/vive-code-lang/hash.vive/blob/main/PLAN.md"
+    },
+    "compress.vive": {
+      "state": "planned",
+      "requires": [
+        "io.vive"
+      ],
+      "subject": "Streaming compression",
+      "next": "Bound the cost of expanding a stored workspace chunk.",
+      "reference": "https://github.com/vive-code-lang/compress.vive/blob/main/PLAN.md"
+    },
+    "http.vive": {
+      "state": "planned",
+      "requires": [
+        "async.vive",
+        "io.vive",
+        "crypto.vive"
+      ],
+      "subject": "HTTP client and server",
+      "next": "Stream an approved model response with backpressure and cancellation.",
+      "reference": "https://github.com/vive-code-lang/http.vive/blob/main/PLAN.md"
+    },
+    "websocket.vive": {
+      "state": "planned",
+      "requires": [
+        "http.vive"
+      ],
+      "subject": "WebSocket sessions",
+      "next": "Offer an optional event channel for a separately enabled viewer.",
+      "reference": "https://github.com/vive-code-lang/websocket.vive/blob/main/PLAN.md"
+    },
+    "rpc.vive": {
+      "state": "planned",
+      "requires": [
+        "serde.vive",
+        "async.vive"
+      ],
+      "subject": "Typed request streams",
+      "next": "Carry a typed operation over a Unix socket or guest VSOCK.",
+      "reference": "https://github.com/vive-code-lang/rpc.vive/blob/main/PLAN.md"
+    },
+    "log.vive": {
+      "state": "planned",
+      "requires": [
+        "io.vive"
+      ],
+      "subject": "Structured diagnostics",
+      "next": "Explain a launch refusal without storing prompts, paths or credentials.",
+      "reference": "https://github.com/vive-code-lang/log.vive/blob/main/PLAN.md"
+    },
+    "test.vive": {
+      "state": "planned",
+      "requires": [],
+      "subject": "Vive test runner",
+      "next": "Exercise the CLI with a disposable home and deterministic fixtures.",
+      "reference": "https://github.com/vive-code-lang/test.vive/blob/main/PLAN.md"
+    },
+    "bench.vive": {
+      "state": "planned",
+      "requires": [
+        "test.vive"
+      ],
+      "subject": "Performance experiments",
+      "next": "Compare a native Git operation with its confined equivalent.",
+      "reference": "https://github.com/vive-code-lang/bench.vive/blob/main/PLAN.md"
+    },
+    "property.vive": {
+      "state": "planned",
+      "requires": [
+        "test.vive"
+      ],
+      "subject": "Generative testing",
+      "next": "Shrink a divergent three-way comparison into a permanent regression case.",
+      "reference": "https://github.com/vive-code-lang/property.vive/blob/main/PLAN.md"
+    },
+    "simulate.vive": {
+      "state": "planned",
+      "requires": [
+        "property.vive"
+      ],
+      "subject": "Deterministic simulation",
+      "next": "Interrupt a handoff between two machines and prove only one can write.",
+      "reference": "https://github.com/vive-code-lang/simulate.vive/blob/main/PLAN.md"
+    },
+    "cli.vive": {
+      "state": "planned",
+      "requires": [],
+      "subject": "Command-line interfaces",
+      "next": "Keep command flags and help consistent without loading the dashboard.",
+      "reference": "https://github.com/vive-code-lang/cli.vive/blob/main/PLAN.md"
+    },
+    "terminal.vive": {
+      "state": "planned",
+      "requires": [
+        "io.vive"
+      ],
+      "subject": "Terminal devices and screens",
+      "next": "Drive a PTY and restore input mode after a disconnected client.",
+      "reference": "https://github.com/vive-code-lang/terminal.vive/blob/main/PLAN.md"
+    },
+    "tui.vive": {
+      "state": "planned",
+      "requires": [
+        "terminal.vive"
+      ],
+      "subject": "Reactive terminal interfaces",
+      "next": "Render workspace choices and the single-controller join menu.",
+      "reference": "https://github.com/vive-code-lang/tui.vive/blob/main/PLAN.md"
+    },
+    "config.vive": {
+      "state": "planned",
+      "requires": [
+        "toml.vive",
+        "fs.vive"
+      ],
+      "subject": "Layered configuration",
+      "next": "Resolve defaults, ordered profiles and overrides into a reviewed lock.",
+      "reference": "https://github.com/vive-code-lang/config.vive/blob/main/PLAN.md"
+    },
+    "git.vive": {
+      "state": "planned",
+      "requires": [
+        "supervisor.vive"
+      ],
+      "subject": "Repository observations",
+      "next": "Classify local changes and ahead or behind counts without a fetch.",
+      "reference": "https://github.com/vive-code-lang/git.vive/blob/main/PLAN.md"
+    },
+    "watch.vive": {
+      "state": "planned",
+      "requires": [
+        "fs.vive",
+        "async.vive"
+      ],
+      "subject": "Filesystem notifications",
+      "next": "Invalidate a Draft index after overflow and verify before writing.",
+      "reference": "https://github.com/vive-code-lang/watch.vive/blob/main/PLAN.md"
+    },
+    "store.vive": {
+      "state": "planned",
+      "requires": [
+        "serde.vive"
+      ],
+      "subject": "Local transactions",
+      "next": "Persist a recovery receipt and outbox event even if DefraDB is offline.",
+      "reference": "https://github.com/vive-code-lang/store.vive/blob/main/PLAN.md"
+    },
+    "supervisor.vive": {
+      "state": "planned",
+      "requires": [
+        "io.vive",
+        "async.vive"
+      ],
+      "subject": "Process supervision",
+      "next": "Keep a build alive when the shell exits and report its actual status.",
+      "reference": "https://github.com/vive-code-lang/supervisor.vive/blob/main/PLAN.md"
+    },
+    "session.vive": {
+      "state": "planned",
+      "requires": [
+        "terminal.vive",
+        "supervisor.vive"
+      ],
+      "subject": "Persistent terminal sessions",
+      "next": "Allow multiple viewers but only one keyboard controller per terminal.",
+      "reference": "https://github.com/vive-code-lang/session.vive/blob/main/PLAN.md"
+    },
+    "resource.vive": {
+      "state": "planned",
+      "requires": [
+        "fs.vive"
+      ],
+      "subject": "Resource accounting",
+      "next": "Distinguish a cold VM admission check from a live reattachment.",
+      "reference": "https://github.com/vive-code-lang/resource.vive/blob/main/PLAN.md"
+    },
+    "scheduler.vive": {
+      "state": "planned",
+      "requires": [
+        "resource.vive",
+        "async.vive"
+      ],
+      "subject": "Workload admission",
+      "next": "Defer compression under pressure and explain the queue decision.",
+      "reference": "https://github.com/vive-code-lang/scheduler.vive/blob/main/PLAN.md"
+    },
+    "package.vive": {
+      "state": "planned",
+      "requires": [
+        "fs.vive",
+        "hash.vive",
+        "http.vive"
+      ],
+      "subject": "Verified package artifacts",
+      "next": "Cache immutable developer tools by platform and digest.",
+      "reference": "https://github.com/vive-code-lang/package.vive/blob/main/PLAN.md"
+    },
+    "environment.vive": {
+      "state": "planned",
+      "requires": [
+        "config.vive",
+        "package.vive"
+      ],
+      "subject": "Reproducible toolchains",
+      "next": "Provision approved tools and private writable caches across barriers.",
+      "reference": "https://github.com/vive-code-lang/environment.vive/blob/main/PLAN.md"
+    },
+    "observe.vive": {
+      "state": "planned",
+      "requires": [
+        "log.vive"
+      ],
+      "subject": "Metrics and tracing",
+      "next": "Measure cold opens, checkpoints and restores without external telemetry.",
+      "reference": "https://github.com/vive-code-lang/observe.vive/blob/main/PLAN.md"
+    },
+    "plugin.vive": {
+      "state": "planned",
+      "requires": [
+        "rpc.vive",
+        "supervisor.vive"
+      ],
+      "subject": "Confined extensions",
+      "next": "Expose approved events without giving a plugin the host controller.",
+      "reference": "https://github.com/vive-code-lang/plugin.vive/blob/main/PLAN.md"
+    },
+    "workflow.vive": {
+      "state": "planned",
+      "requires": [
+        "store.vive",
+        "scheduler.vive"
+      ],
+      "subject": "Durable workflows",
+      "next": "Require a reviewed test result before proposing a transfer.",
+      "reference": "https://github.com/vive-code-lang/workflow.vive/blob/main/PLAN.md"
+    },
+    "release.vive": {
+      "state": "planned",
+      "requires": [
+        "hash.vive",
+        "crypto.vive",
+        "serde.vive"
+      ],
+      "subject": "Release assembly",
+      "next": "Build platform bundles, provenance and signed component manifests.",
+      "reference": "https://github.com/vive-code-lang/release.vive/blob/main/PLAN.md"
+    },
+    "update.vive": {
+      "state": "planned",
+      "requires": [
+        "release.vive",
+        "transfer.vive"
+      ],
+      "subject": "Verified updates",
+      "next": "Keep live runtimes pinned and reject incompatible state upgrades.",
+      "reference": "https://github.com/vive-code-lang/update.vive/blob/main/PLAN.md"
+    },
+    "sandbox.vive": {
+      "state": "planned",
+      "requires": [
+        "supervisor.vive",
+        "fs.vive"
+      ],
+      "subject": "Linux process isolation",
+      "next": "Confine a shell, its tools and descendants under the same policy.",
+      "reference": "https://github.com/vive-code-lang/sandbox.vive/blob/main/PLAN.md"
+    },
+    "microvm.vive": {
+      "state": "planned",
+      "requires": [
+        "supervisor.vive",
+        "rpc.vive"
+      ],
+      "subject": "MicroVM lifecycle",
+      "next": "Start a private kernel only when the selected barrier requires it.",
+      "reference": "https://github.com/vive-code-lang/microvm.vive/blob/main/PLAN.md"
+    },
+    "container.vive": {
+      "state": "planned",
+      "requires": [
+        "supervisor.vive",
+        "fs.vive",
+        "hash.vive"
+      ],
+      "subject": "OCI runtime management",
+      "next": "Prepare a rootless or sandboxed container without a Docker daemon.",
+      "reference": "https://github.com/vive-code-lang/container.vive/blob/main/PLAN.md"
+    },
+    "workspace.vive": {
+      "state": "planned",
+      "requires": [
+        "fs.vive",
+        "hash.vive"
+      ],
+      "subject": "Independent working trees",
+      "next": "Select reflinks, stable snapshots or verified copies for Draft mode.",
+      "reference": "https://github.com/vive-code-lang/workspace.vive/blob/main/PLAN.md"
+    },
+    "snapshot.vive": {
+      "state": "planned",
+      "requires": [
+        "fs.vive",
+        "hash.vive",
+        "compress.vive",
+        "crypto.vive"
+      ],
+      "subject": "Content-addressed snapshots",
+      "next": "Protect Beginning, pin milestones and restore a selected path.",
+      "reference": "https://github.com/vive-code-lang/snapshot.vive/blob/main/PLAN.md"
+    },
+    "converge.vive": {
+      "state": "planned",
+      "requires": [
+        "fs.vive",
+        "hash.vive"
+      ],
+      "subject": "Three-way reconciliation",
+      "next": "Review Apply and Absorb against the last agreed version of each file.",
+      "reference": "https://github.com/vive-code-lang/converge.vive/blob/main/PLAN.md"
+    },
+    "network.vive": {
+      "state": "planned",
+      "requires": [
+        "http.vive"
+      ],
+      "subject": "Controlled egress",
+      "next": "Translate offline, balanced and open policies into provider requirements.",
+      "reference": "https://github.com/vive-code-lang/network.vive/blob/main/PLAN.md"
+    },
+    "vault.vive": {
+      "state": "planned",
+      "requires": [
+        "crypto.vive",
+        "store.vive"
+      ],
+      "subject": "Protected storage",
+      "next": "Keep private values separate from portable recipes and profile locks.",
+      "reference": "https://github.com/vive-code-lang/vault.vive/blob/main/PLAN.md"
+    },
+    "grant.vive": {
+      "state": "planned",
+      "requires": [
+        "identity.vive",
+        "vault.vive",
+        "network.vive"
+      ],
+      "subject": "Delegated operations",
+      "next": "Permit a time-limited model request without exporting its upstream key.",
+      "reference": "https://github.com/vive-code-lang/grant.vive/blob/main/PLAN.md"
+    },
+    "identity.vive": {
+      "state": "planned",
+      "requires": [
+        "crypto.vive",
+        "store.vive"
+      ],
+      "subject": "Principal identities",
+      "next": "Pair devices and distinguish workspace IDs from display names.",
+      "reference": "https://github.com/vive-code-lang/identity.vive/blob/main/PLAN.md"
+    },
+    "pinc.vive": {
+      "state": "planned",
+      "requires": [
+        "crypto.vive",
+        "io.vive",
+        "async.vive"
+      ],
+      "subject": "Peer transport",
+      "next": "Deliver an approved offer to a paired controller over a tested stream.",
+      "reference": "https://github.com/vive-code-lang/pinc.vive/blob/main/PLAN.md"
+    },
+    "harness.vive": {
+      "state": "planned",
+      "requires": [
+        "session.vive",
+        "serde.vive"
+      ],
+      "subject": "Agent and shell adapters",
+      "next": "Launch any executable and use a versioned adapter for OMP or Pi.",
+      "reference": "https://github.com/vive-code-lang/harness.vive/blob/main/PLAN.md"
+    },
+    "worker.vive": {
+      "state": "planned",
+      "requires": [
+        "supervisor.vive",
+        "scheduler.vive",
+        "workspace.vive",
+        "converge.vive"
+      ],
+      "subject": "Isolated workloads",
+      "next": "Bind an incoming patch to its parent revision and exact input selection.",
+      "reference": "https://github.com/vive-code-lang/worker.vive/blob/main/PLAN.md"
+    },
+    "audit.vive": {
+      "state": "planned",
+      "requires": [
+        "hash.vive",
+        "crypto.vive",
+        "store.vive"
+      ],
+      "subject": "Verifiable event journals",
+      "next": "Tie a policy revision and operation ID to a minimal signed receipt.",
+      "reference": "https://github.com/vive-code-lang/audit.vive/blob/main/PLAN.md"
+    },
+    "backup.vive": {
+      "state": "planned",
+      "requires": [
+        "snapshot.vive",
+        "crypto.vive"
+      ],
+      "subject": "Portable recovery",
+      "next": "Restore selected files and history into an offline, independent fork.",
+      "reference": "https://github.com/vive-code-lang/backup.vive/blob/main/PLAN.md"
+    },
+    "transfer.vive": {
+      "state": "planned",
+      "requires": [
+        "hash.vive",
+        "io.vive"
+      ],
+      "subject": "Resumable transfers",
+      "next": "Verify a cold artifact at the destination before an ownership change.",
+      "reference": "https://github.com/vive-code-lang/transfer.vive/blob/main/PLAN.md"
+    }
+  }
+}
