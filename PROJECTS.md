@@ -22,9 +22,11 @@ Keep approved consumers pinned. Reproduce migration behavior, native results, cl
 
 **Reproduction baseline:** [GUI `6a21a1d341` (member access)](https://github.com/vive-code-lang/gui.vive/tree/6a21a1d341f2479fc1914ae611ba0e2f8919cdb4) with [Vive `578b8cbd47`](https://github.com/vive-code-lang/vive/tree/578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b). The [badge starter](https://github.com/vive-code-lang/gui.vive/blob/6a21a1d341f2479fc1914ae611ba0e2f8919cdb4/FORMS.md#run-one-workflow-in-three-views) built after moving it outside the checkout. The GTK app, local browser app, Win32 app under Wine and arm64 browser host under QEMU produced the same 1,033-byte HTML badge. The hidden team was absent. Cancellation wrote nothing and an existing file with a Unicode name was not replaced.
 
-Run `make test-web test-live test-badge` on the pinned toolchain. Use `make new-form-app PROJECT=../my-badges` to try the workflow. From the new directory choose `make build`, `make build-browser` or `make build-win64` with the corresponding target tools.
+**Installed helpers:** At [GUI `7b915c1a6c` (member access)](https://github.com/vive-code-lang/gui.vive/tree/7b915c1a6ce7fe1226c6e59e45d64ad0fd3aa782), a Python client outside the checkout corrected a required field, changed a checkbox, radio group and dropdown, then chose the second action. GTK on Xvfb and Win32 under Wine returned identical 104-byte multilingual replies. Both rejected five malformed replies without echoing private values. Escape returned no draft. In GTK, an open dropdown or active text composition could handle Escape first.
 
-**Next gate:** use a separately installed helper from an independent application on Linux and Windows devices. Verify one real edit, one rejected reply and one cancellation. A bundled example and emulator trials do not qualify a platform or an independent caller.
+Run `make test-web test-live test-badge test-keyboard` on the pinned toolchain. Use `make new-form-app PROJECT=../my-badges` to try the workflow. From the new directory choose `make build`, `make build-browser` or `make build-win64` with the corresponding target tools.
+
+**Next gate:** repeat the edit, rejection and cancellation from an independently maintained application on physical Linux and Windows devices. The Python trial checks the interface, not independent adoption or hardware support.
 
 ## SQLite
 
