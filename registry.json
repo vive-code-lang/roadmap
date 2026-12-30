@@ -67,6 +67,14 @@
     }
   },
   "libraries": {
+    "gui.vive": {
+      "state": "prototype",
+      "view": "member",
+      "requires": [],
+      "subject": "Vive GUI · native controls and portable forms",
+      "next": "Run the same form from an independent caller on Linux and Windows. Compare Unicode, refusal, correction and cancellation on the installed builds.",
+      "reference": "https://github.com/vive-code-lang/gui.vive/blob/main/PLAN.md"
+    },
     "io.vive": {
       "state": "planned",
       "requires": [],

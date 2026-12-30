@@ -43,7 +43,7 @@ def main():
     packages = data['libraries']
     waves = schedule(data)
     lines = ['# Library build order', '', '[Roadmap](README.md) · [Handoff](HANDOFF.md) · [Source](registry.json)', '',
-             'Each name opens its own plan. Dependencies are design prerequisites, not installed packages. Work within a wave can run in parallel once its direct inputs qualify. The final column gives one concrete Bay consumer, not the full release test.', '']
+             'Each name opens its own plan. Dependencies are design prerequisites, not installed packages. Work within a wave can run in parallel once its direct inputs qualify. The final column gives one consumer check, not the full release test. [Vive GUI](PROJECTS.md#vive-gui) is independent of the Bay package graph.', '']
     ready = []
     for wave, names in sorted(waves.items()):
         lines.extend([f'## Wave {wave}', '', '| Library | Status | Requires | Consumer check |', '| --- | --- | --- | --- |'])
@@ -55,7 +55,8 @@ def main():
             if state in ACCEPTED:
                 state = f"[{state}]({row['evidence']})"
             deps = ', '.join(row['requires']) or '—'
-            lines.append(f"| [{name}]({row['reference']}) · {row['subject']} | {state} | {deps} | {row['next']} |")
+            access = ' (member access)' if row.get('view') == 'member' else ''
+            lines.append(f"| [{name}]({row['reference']}){access} · {row['subject']} | {state} | {deps} | {row['next']} |")
         lines.append('')
     out = ROOT / 'LIBRARIES.md'
     text = '\n'.join(lines)

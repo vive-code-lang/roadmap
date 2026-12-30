@@ -10,6 +10,20 @@ Start with the [release sequence](https://github.com/vive-code-lang/vive/blob/ma
 
 Keep approved consumers pinned. Reproduce migration behavior, native results, cleanup and refusal cases on the candidate revision before upgrading any application. In parallel, freeze independent authoring tasks and measure complete application behavior. Do not infer compatibility from a compiler build alone.
 
+## Vive GUI
+
+[gui.vive](https://github.com/vive-code-lang/gui.vive) is a [Wave 1 library](LIBRARIES.md#wave-1), not part of Bay’s required package set. **Member access:** [implementation plan](https://github.com/vive-code-lang/gui.vive/blob/main/PLAN.md) · [form and caller guide](https://github.com/vive-code-lang/gui.vive/blob/main/FORMS.md). GitHub may return 404 without access. The [integration order](README.md#vive-gui-integration-order) is public.
+
+| Route | Prototype evidence | Not established |
+| --- | --- | --- |
+| Linux x86-64 | GTK 4 editor with two windows, independent drafts, background checks and save receipts. Native forms, live sessions and host embedding. | Physical display, input and assistive technology coverage across desktops. |
+| Other languages and browsers | Process and C callers, script-free hosted forms and an offline WebAssembly form engine. | A native phone application or a general-purpose browser runtime. |
+| Additional targets | Linux arm64 under QEMU. Windows x64 form tools, DLL and one-shot Win32 dialog under Wine. | Device qualification, a Windows port of the full editor, macOS or native mobile support. |
+
+**Reproduction baseline (member access):** [GUI `ba06b7158c`](https://github.com/vive-code-lang/gui.vive/tree/ba06b7158ce9b313edc2f185487977f57967574a) with [Vive `578b8cbd47`](https://github.com/vive-code-lang/vive/tree/578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b). The GTK and Wine trials returned the same 59-byte workshop booking. This compares one submission, not platform support.
+
+Start with `make test-web` and `make test-live` on the pinned toolchain, then use a separately installed helper from an independent application. Verify one real edit, one rejected reply and one cancellation. Keep the status at **prototype** until the caller and target evidence have been reviewed.
+
 ## SQLite
 
 [SQLite statements](https://github.com/vive-code-lang/sqlite) exercises the connection/statement lifecycle with checked clients and system SQLite. It is an existing integration, **not** a complete transactional store. Test the statement refusal and subsequent reuse before extracting a general adapter. [store.vive](https://github.com/vive-code-lang/store.vive/blob/main/PLAN.md) must separately establish revision checks, scans and transaction recovery.
@@ -24,7 +38,7 @@ Keep approved consumers pinned. Reproduce migration behavior, native results, cl
 
 ## ViveScript
 
-**Independent track.** ViveScript is the scripting counterpart to compiled Vive. Its sequencing belongs to that project. It can make progress on language design, interpreter ergonomics and application evidence without waiting on the 51 libraries. Introduce a dependency only at an explicit integration test. Conversely, no Vive, Bay or DefraDB milestone requires ViveScript.
+**Independent track.** ViveScript is the scripting counterpart to compiled Vive. Its sequencing belongs to that project. It can make progress on language design, interpreter ergonomics and application evidence without waiting on the library waves. Introduce a dependency only at an explicit integration test. Conversely, no Vive, Bay or DefraDB milestone requires ViveScript.
 
 **Member access:** [ViveScript repository](https://github.com/vive-code-lang/vivescript) · [Plan](https://github.com/vive-code-lang/vivescript/blob/main/PLAN.md) · [Handover](https://github.com/vive-code-lang/vivescript/blob/main/HANDOVER.md). GitHub may return 404 unless you are signed in with access. For a public starting point, see [the compiled language](https://github.com/vive-code-lang/vive).
 

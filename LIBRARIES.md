@@ -2,7 +2,7 @@
 
 [Roadmap](README.md) · [Handoff](HANDOFF.md) · [Source](registry.json)
 
-Each name opens its own plan. Dependencies are design prerequisites, not installed packages. Work within a wave can run in parallel once its direct inputs qualify. The final column gives one concrete Bay consumer, not the full release test.
+Each name opens its own plan. Dependencies are design prerequisites, not installed packages. Work within a wave can run in parallel once its direct inputs qualify. The final column gives one consumer check, not the full release test. [Vive GUI](PROJECTS.md#vive-gui) is independent of the Bay package graph.
 
 ## Wave 1
 
@@ -10,6 +10,7 @@ Each name opens its own plan. Dependencies are design prerequisites, not install
 | --- | --- | --- | --- |
 | [cli.vive](https://github.com/vive-code-lang/cli.vive/blob/main/PLAN.md) · Command-line interfaces | planned | — | Keep command flags and help consistent without loading the dashboard. |
 | [crypto.vive](https://github.com/vive-code-lang/crypto.vive/blob/main/PLAN.md) · Cryptographic interfaces | planned | — | Sign a release or seal an archive through a reviewed backend. |
+| [gui.vive](https://github.com/vive-code-lang/gui.vive/blob/main/PLAN.md) (member access) · Vive GUI · native controls and portable forms | prototype | — | Run the same form from an independent caller on Linux and Windows. Compare Unicode, refusal, correction and cancellation on the installed builds. |
 | [hash.vive](https://github.com/vive-code-lang/hash.vive/blob/main/PLAN.md) · Content fingerprints | planned | — | Verify content during restore and keep algorithm identifiers explicit. |
 | [io.vive](https://github.com/vive-code-lang/io.vive/blob/main/PLAN.md) · Readiness and bounded I/O | planned | — | Service a local control socket and a guest stream without busy polling. |
 | [serde.vive](https://github.com/vive-code-lang/serde.vive/blob/main/PLAN.md) · Typed serialization | planned | — | Keep JSON inspection and binary controller messages consistent. |
