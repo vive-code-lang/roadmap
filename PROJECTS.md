@@ -18,11 +18,13 @@ Keep approved consumers pinned. Reproduce migration behavior, native results, cl
 | --- | --- | --- |
 | Linux x86-64 | GTK 4 editor with two windows, independent drafts, background checks and save receipts. Native forms, live sessions and host embedding. | Physical display, input and assistive technology coverage across desktops. |
 | Other languages and browsers | Process and C callers, script-free hosted forms and an offline WebAssembly form engine. | A native phone application or a general-purpose browser runtime. |
-| Additional targets | Linux arm64 under QEMU. Windows x64 form tools, DLL and one-shot Win32 dialog under Wine. | Device qualification, a Windows port of the full editor, macOS or native mobile support. |
+| Additional targets | Linux arm64 under QEMU. Windows x64 form tools, web DLL, one-shot dialog and standalone Vive application under Wine. | Device qualification, a Windows port of the full editor, macOS or native mobile support. |
 
-**Reproduction baseline (member access):** [GUI `ba06b7158c`](https://github.com/vive-code-lang/gui.vive/tree/ba06b7158ce9b313edc2f185487977f57967574a) with [Vive `578b8cbd47`](https://github.com/vive-code-lang/vive/tree/578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b). The GTK and Wine trials returned the same 59-byte workshop booking. This compares one submission, not platform support.
+**Reproduction baseline:** [GUI `6a21a1d341` (member access)](https://github.com/vive-code-lang/gui.vive/tree/6a21a1d341f2479fc1914ae611ba0e2f8919cdb4) with [Vive `578b8cbd47`](https://github.com/vive-code-lang/vive/tree/578b8cbd47a40c5ce46f0ed8293ec93e4bf4254b). The [badge starter](https://github.com/vive-code-lang/gui.vive/blob/6a21a1d341f2479fc1914ae611ba0e2f8919cdb4/FORMS.md#run-one-workflow-in-three-views) built after moving it outside the checkout. The GTK app, local browser app, Win32 app under Wine and arm64 browser host under QEMU produced the same 1,033-byte HTML badge. The hidden team was absent. Cancellation wrote nothing and an existing file with a Unicode name was not replaced.
 
-Start with `make test-web` and `make test-live` on the pinned toolchain, then use a separately installed helper from an independent application. Verify one real edit, one rejected reply and one cancellation. Keep the status at **prototype** until the caller and target evidence have been reviewed.
+Run `make test-web test-live test-badge` on the pinned toolchain. Use `make new-form-app PROJECT=../my-badges` to try the workflow. From the new directory choose `make build`, `make build-browser` or `make build-win64` with the corresponding target tools.
+
+**Next gate:** use a separately installed helper from an independent application on Linux and Windows devices. Verify one real edit, one rejected reply and one cancellation. A bundled example and emulator trials do not qualify a platform or an independent caller.
 
 ## SQLite
 
